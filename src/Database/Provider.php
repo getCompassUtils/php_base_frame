@@ -48,4 +48,29 @@ class Provider {
 
 		return $this->_store[$key];
 	}
+
+	/**
+	 * Закрывает и удаляет из кэша конкретное PDO-подключение.
+	 */
+	public function disconnect(string $key):void {
+
+		if (!isset($this->_store[$key])) {
+			return;
+		}
+
+		$this->_store[$key] = null;
+		unset($this->_store[$key]);
+	}
+
+	/**
+	 * Закрывает и очищает все кэшированные PDO-подключения.
+	 */
+	public function disconnectAll():void {
+
+		foreach ($this->_store as $key => $_) {
+			$this->_store[$key] = null;
+		}
+
+		$this->_store = [];
+	}
 }

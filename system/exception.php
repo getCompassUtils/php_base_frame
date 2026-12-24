@@ -437,9 +437,12 @@ class baseExceptionHandler {
 		$count = 0;
 		foreach (array_reverse($exception->getTrace()) as $frame) {
 
-			$args = "";
+			$args     = "";
+			$is_index = isset($frame["args"]) && isset($frame["file"]) && (str_contains($frame["file"], "index.php"));
 			if (isset($frame["args"])) {
-				$args = self::_addTypeToFunctionArguments($frame);
+				$args = (!$is_index && !ErrorProvider::display())
+					? self::_replaceFunctionArgumentsWithTypes($frame["args"])
+					: self::_addTypeToFunctionArguments($frame);
 			}
 			$rtn .= sprintf("#%s %s(%s): %s(%s)\n", $count, isset($frame["file"]) ? $frame["file"] : "unknown file", isset($frame["line"]) ? $frame["line"] : "unknown line", (isset($frame["class"])) ? $frame["class"] . $frame["type"] . $frame["function"] : $frame["function"], $args);
 			$count++;
@@ -447,6 +450,32 @@ class baseExceptionHandler {
 
 		$rtn = str_replace(PathProvider::root(), "/", $rtn);
 		return $rtn;
+	}
+
+	// подменяем аргументы функции типами для production-логов
+	protected static function _replaceFunctionArgumentsWithTypes(array $frame_args):string {
+
+		$args = [];
+		foreach ($frame_args as $arg) {
+
+			if (is_string($arg)) {
+				$args[] = "string<length:" . mb_strlen($arg) . ">";
+			} elseif (is_array($arg)) {
+				$args[] = "Array<length:" . count($arg) . ">";
+			} elseif (is_null($arg)) {
+				$args[] = "NULL";
+			} elseif (is_bool($arg)) {
+				$args[] = ($arg) ? "true" : "false";
+			} elseif (is_object($arg)) {
+				$args[] = get_class($arg);
+			} elseif (is_resource($arg)) {
+				$args[] = get_resource_type($arg);
+			} else {
+				$args[] = $arg;
+			}
+		}
+
+		return join(", ", $args);
 	}
 
 	// получает тип данных аргумента функции

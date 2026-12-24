@@ -34,9 +34,9 @@
 	"require": {
 		"php": ">=8.4",
 		"backend_compass_dev_2/php_analytic_utils": "*",
-		"phpseclib/phpseclib": "3.0.52",
-		"php-amqplib/php-amqplib": "v3.7.3",
-		"grpc/grpc": "1.57.0",
+		"phpseclib/phpseclib": "3.0.60",
+		"php-amqplib/php-amqplib": "v3.7.5",
+		"grpc/grpc": "1.85.4",
 		"ext-posix": "*",
 		"ext-mbstring": "*",
 		"ext-openssl": "*",

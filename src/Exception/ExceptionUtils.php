@@ -141,7 +141,7 @@ class ExceptionUtils {
 
 			// если файл индексовый, не скрываем аргументы, чтобы понять, что за запрос к нам пришел
 			if (!$is_index && !ErrorProvider::display()) {
-				$args = self::_replaceFunctionArgumentsWithTypes($frame["args"]);
+				$args = self::_replaceFunctionArgumentsWithTypes($frame["args"] ?? []);
 			} else {
 				$args = self::_addTypeToFunctionArguments($frame["args"] ?? []);
 			}

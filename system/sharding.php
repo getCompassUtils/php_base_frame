@@ -99,8 +99,8 @@ class sharding {
 		// если подключение зашифровано
 		if ($ssl == true) {
 
-			$opt[PDO::MYSQL_ATTR_SSL_CIPHER]             = "DHE-RSA-AES256-SHA:AES128-SHA";
-			$opt[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
+			$opt[\Pdo\Mysql::ATTR_SSL_CIPHER]             = "DHE-RSA-AES256-SHA:AES128-SHA";
+			$opt[\Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT] = false;
 		}
 
 		// собираем DSN строку подключения
@@ -191,6 +191,8 @@ class sharding {
 
 	// удаляем соединения с MySQL
 	protected static function _endMySql():void {
+
+		\BaseFrame\Database\Provider::instance()->disconnectAll();
 
 		if (!isset($GLOBALS["pdo_driver"])) {
 

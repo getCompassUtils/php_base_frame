@@ -79,7 +79,7 @@ class Curl
 	public function __destruct()
 	{
 
-		curl_close($this->_curl);
+		$this->_curl = null;
 	}
 
 	/**
